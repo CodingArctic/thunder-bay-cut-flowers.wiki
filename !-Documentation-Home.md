@@ -1,5 +1,5 @@
 ## System Documentation
 - [Database](System-Database)
-- [Hardware](System-Hardware
+- [Hardware](System-Hardware)
 
 ## User Documentation
