@@ -1,4 +1,6 @@
 
+
+
 ## 1. Introduction
 
 ### 1.1 Purpose
@@ -246,18 +248,63 @@ DB_PORT=5432
 
 ### 8.1 Overview
 
-All database access is centralized in `data_access.js`. This abstraction layer standardizes query patterns and ensures consistent error handling across the application.
+All database access is centralized in `data_access.js`. It uses a `pg` connection pool (max 20 clients, 30s idle timeout) and exposes named functions for every database operation. All functions are `async` and return `null` or `[]` on error rather than throwing — errors are logged to `console.error`.
 
-### 8.2 Key Functions
+### 8.2 Core Utilities
 
-| Function | Description |
-|----------|-------------|
-| `getData(table, criteria)` | Flexible read — retrieves rows from any table matching given criteria |
-| `insertData(table, data)` | Dynamic insert — inserts a new row into any table |
-| `addRecord(monitorId, filePath, score)` | Inserts a new monitoring record with timestamp, image path, and dehydration score |
-| `getUserByUsername(username)` | Retrieves user data for authentication lookup |
-| `createUser(userData)` | Inserts a new user into the `users` table |
-| `userCanAccessMonitor(userId, monitorId)` | Validates that a user has an entry in `users_monitors` for the given monitor |
+These two functions underpin all other operations:
+
+| Function | Signature | Description |
+|----------|-----------|-------------|
+| `getData` | `(table, columns, criteria, limit, orderBy)` | Flexible parameterized `SELECT` — supports column lists, `WHERE`, `ORDER BY`, and `LIMIT` |
+| `insertData` | `(table, data)` | Dynamic parameterized `INSERT ... RETURNING *` — builds column/value lists from an object |
+
+### 8.3 Record Functions
+
+| Function | Signature | Description |
+|----------|-----------|-------------|
+| `addRecord` | `(monitorID, value, imgName)` | Inserts a new capture record; clamps `dehydration_score` to `0.0–1.0` and validates it is finite |
+| `getPastRecords` | `(monitorID, limit)` | Returns the most recent `N` records for a monitor, reversed to chronological order for chart display |
+| `getRecordById` | `(recordID)` | Returns a single record row by primary key |
+| `getRecordsInRange` | `(monitorID, startTime, endTime)` | Returns all records for a monitor within a time range, ordered chronologically |
+| `countRecordsInRange` | `(monitorID, startTime, endTime)` | Returns the count of records for a monitor within a time range |
+| `getHourlyAverageRecordsInRange` | `(monitorID, startTime, endTime)` | Returns hourly aggregates (avg, min, max, sample count) for a monitor within a time range; excludes zero scores from averages |
+
+### 8.4 Alert Functions
+
+| Function | Signature | Description |
+|----------|-----------|-------------|
+| `addAlert` | `(recordID, alertType, alertMethod)` | Inserts a new alert row linked to a record |
+| `hasRecentAlert` | `(monitorID, alertType, alertMethod, cooldownHours)` | Returns `true` if an alert of the same type/method was already sent within the cooldown window (default 24h) — used to prevent duplicate notifications |
+
+### 8.5 Monitor Functions
+
+| Function | Signature | Description |
+|----------|-----------|-------------|
+| `monitorExists` | `(monitorID)` | Returns `true` if the monitor ID exists in the `monitors` table |
+| `getMonitorByApiKey` | `(apiKey)` | Returns the monitor row matching a device API key; used to authenticate incoming device uploads |
+| `createMonitor` | `(name, apiKey)` | Inserts a new monitor with a provided API key |
+| `getMonitors` | `(userID)` | Returns all monitors associated with a user via `users_monitors` |
+| `associateUserToMonitor` | `(userID, monitorID)` | Links a user to a monitor in `users_monitors`; silently skips if the association already exists |
+
+### 8.6 User Functions
+
+| Function | Signature | Description |
+|----------|-----------|-------------|
+| `createUser` | `(email, username, passwordHash, firstName, lastName, phoneNumber)` | Inserts a new user; `phone_number` is omitted from the insert if not provided |
+| `getUserByUsername` | `(username)` | Returns a user row by username; used during login |
+| `getUserByEmail` | `(email)` | Returns a user row by email address |
+| `getUserById` | `(userId)` | Returns a user row by ID — excludes `password` for security |
+| `updateUserSettings` | `(userId, settingsPatch)` | Merges a partial settings object into the user's `settings` JSONB column using PostgreSQL `||` operator |
+| `userCanAccessMonitor` | `(userID, monitorID)` | Returns `true` if a `users_monitors` row exists for the given user/monitor pair |
+
+### 8.7 Notification Functions
+
+| Function | Signature | Description |
+|----------|-----------|-------------|
+| `getMonitorUserEmails` | `(monitorID)` | Returns all email addresses of users assigned to a monitor where `notifications.enabled` is `true` (defaults to `true` if unset) |
+| `isMonitorEmailNotificationEnabled` | `(monitorID, email)` | Returns `true` if a specific recipient has notifications enabled for a given monitor |
+| `getRecentAlertsForUser` | `(userID, limit)` | Returns the most recent alerts (up to 100) for all monitors a user has access to, joined with record and monitor details |
 
 ---
 
