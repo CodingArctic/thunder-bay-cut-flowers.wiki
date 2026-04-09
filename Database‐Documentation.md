@@ -2,24 +2,8 @@
 <body>
 <!--StartFragment--><html><head></head><body><h1>Cut Flowers Monitoring System — Database Documentation</h1>
 <blockquote>
-<p> Team <strong>Thunder Bay</strong> | ISTE 501 Senior Development Project</p>
+<p><strong>GitHub Wiki</strong> | Team Thunder Bay | ISTE 501 Senior Development Project</p>
 </blockquote>
-<hr>
-<h2>Table of Contents</h2>
-<ol>
-<li><a href="https://claude.ai/chat/3bfaa028-1e18-4b83-8e42-18394e34009d#1-introduction">Introduction</a></li>
-<li><a href="https://claude.ai/chat/3bfaa028-1e18-4b83-8e42-18394e34009d#2-system-overview">System Overview</a></li>
-<li><a href="https://claude.ai/chat/3bfaa028-1e18-4b83-8e42-18394e34009d#3-database-design">Database Design</a></li>
-<li><a href="https://claude.ai/chat/3bfaa028-1e18-4b83-8e42-18394e34009d#4-schema-reference">Schema Reference</a></li>
-<li><a href="https://claude.ai/chat/3bfaa028-1e18-4b83-8e42-18394e34009d#5-relationships--constraints">Relationships &amp; Constraints</a></li>
-<li><a href="https://claude.ai/chat/3bfaa028-1e18-4b83-8e42-18394e34009d#6-data-flow">Data Flow</a></li>
-<li><a href="https://claude.ai/chat/3bfaa028-1e18-4b83-8e42-18394e34009d#7-installation--setup">Installation &amp; Setup</a></li>
-<li><a href="https://claude.ai/chat/3bfaa028-1e18-4b83-8e42-18394e34009d#8-database-access-layer">Database Access Layer</a></li>
-<li><a href="https://claude.ai/chat/3bfaa028-1e18-4b83-8e42-18394e34009d#9-security">Security</a></li>
-<li><a href="https://claude.ai/chat/3bfaa028-1e18-4b83-8e42-18394e34009d#10-maintenance--operations">Maintenance &amp; Operations</a></li>
-<li><a href="https://claude.ai/chat/3bfaa028-1e18-4b83-8e42-18394e34009d#11-future-improvements">Future Improvements</a></li>
-<li><a href="https://claude.ai/chat/3bfaa028-1e18-4b83-8e42-18394e34009d#12-appendix">Appendix</a></li>
-</ol>
 <hr>
 <h2>1. Introduction</h2>
 <h3>1.1 Purpose</h3>
@@ -56,11 +40,7 @@ IoT Device (ESP32)        →  Backend API                    →  PostgreSQL Da
 <hr>
 <h2>3. Database Design</h2>
 <h3>3.1 ER Diagram</h3>
-<p><img src="https://claude.ai/chat/ER_Diagram.jpg" alt="ER Diagram"></p>
-<blockquote>
-<p>Upload this image to your GitHub Wiki's media folder and update the path above if needed.<br>
-File: <code>ISTE501_ER_Diagram__1_.jpg</code></p>
-</blockquote>
+<p><img src="https://github.com/user-attachments/assets/1a558703-fa9d-42f2-aec0-1c5b06276e87" alt="ISTE501 ER Diagram (1)"></p>
 <h3>3.2 Design Decisions</h3>
 
 Decision | Rationale
@@ -156,10 +136,7 @@ IoT Device (ESP32)        →  Backend API                    →  PostgreSQL Da
 
 ### 3.1 ER Diagram
 
-![ER Diagram](ER_Diagram.jpg)
-
-> Upload this image to your GitHub Wiki's media folder and update the path above if needed.  
-> File: `ISTE501_ER_Diagram__1_.jpg`
+![ISTE501 ER Diagram (1)](https://github.com/user-attachments/assets/1a558703-fa9d-42f2-aec0-1c5b06276e87)
 
 ### 3.2 Design Decisions
 
