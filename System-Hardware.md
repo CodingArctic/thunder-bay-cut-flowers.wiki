@@ -1,17 +1,6 @@
 <html><head></head><body><h1>ESP32-S3 Wildlife Camera</h1>
 <p>An automated daylight-only camera built on the <strong>Seeed XIAO ESP32-S3 Sense</strong>, designed for low-power unattended operation. It wakes on a timer, checks whether it's currently daylight at your GPS coordinates, captures a JPEG with autofocus, uploads it to your server over HTTPS, and goes back to deep sleep.</p>
-<hr>
-<h2>Table of Contents</h2>
-<ul>
-<li><a href="https://claude.ai/chat/eed55a13-5203-425b-a6a1-5a099822ecc7#hardware">Hardware</a></li>
-<li><a href="https://claude.ai/chat/eed55a13-5203-425b-a6a1-5a099822ecc7#firmware-overview">Firmware Overview</a></li>
-<li><a href="https://claude.ai/chat/eed55a13-5203-425b-a6a1-5a099822ecc7#boot-sequence">Boot Sequence</a></li>
-<li><a href="https://claude.ai/chat/eed55a13-5203-425b-a6a1-5a099822ecc7#configuration">Configuration</a></li>
-<li><a href="https://claude.ai/chat/eed55a13-5203-425b-a6a1-5a099822ecc7#api--upload">API &amp; Upload</a></li>
-<li><a href="https://claude.ai/chat/eed55a13-5203-425b-a6a1-5a099822ecc7#sunrise--sunset-logic">Sunrise / Sunset Logic</a></li>
-<li><a href="https://claude.ai/chat/eed55a13-5203-425b-a6a1-5a099822ecc7#power--sleep">Power &amp; Sleep</a></li>
-</ul>
-<hr>
+
 <h2>Hardware</h2>
 <h3>Board</h3>
 <p><strong>Seeed XIAO ESP32-S3 Sense</strong></p>
