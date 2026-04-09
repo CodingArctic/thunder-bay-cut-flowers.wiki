@@ -1,1 +1,5 @@
-Welcome to the thunder-bay-cut-flowers wiki!
+## System Documentation
+- [Database](System-Database)
+- [Hardware](System-Hardware)
+
+## User Documentation
