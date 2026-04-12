@@ -124,7 +124,6 @@ Graph updates instantly when a preset is selected.
 **Interactive Features:**
 
 * Clicking a record updates:
-
   * Dehydration percentage
   * Corresponding flower image
 
