@@ -43,12 +43,12 @@ The navigation bar is accessible from all pages and provides quick access to cor
 ### Pages
 
 * **[Dashboard](#dashboard-page)** – Redirects to the Dashboard page
-* **Data** – Redirects to the Data page
-* **Settings** – Redirects to the Settings page
+* **[Data](#data-page)** – Redirects to the Data page
+* **[Settings](#settings-page)** – Redirects to the Settings page
 
 ### Alerts
 
-* Toggle visibility of recent alerts.
+* Toggle for recent alerts visibility.
 * Displays:
 
   * Selected monitor
@@ -77,8 +77,8 @@ The Dashboard provides a quick overview of recent flower health data.
 
 * Shows:
 
-  * An emoticon representing status
-  * Current dehydration score (percentage)
+  * An emoticon representing current dehydration status.
+  * Current dehydration score (percentage).
 
 ### Latest Photo
 
@@ -95,7 +95,7 @@ The Data page allows users to explore historical flower health information in de
 * Displays dehydration trends over time.
 * Useful for long-term analysis.
 
-### Preset Filters
+### Preset Buttons
 
 Quickly filter data using predefined ranges:
 
@@ -104,7 +104,7 @@ Quickly filter data using predefined ranges:
 * 7 Days
 * 14 Days
 
-Graphs update instantly when a preset is selected.
+Graph updates instantly when a preset is selected.
 
 ### Select Monitor
 
@@ -122,7 +122,7 @@ Graphs update instantly when a preset is selected.
 
   * Date
   * Time
-  * Dehydration value
+  * Dehydration percentage
 
 **Interactive Features:**
 
@@ -135,18 +135,18 @@ Graphs update instantly when a preset is selected.
 
 * Displays:
 
-  * Emoticon
-  * Dehydration percentage
+  * Emoticon for selected record
+  * Dehydration percentage for selected record
 
 ### Photo from Selected Record
 
-* Shows the analyzed flower image for the selected entry.
+* Shows the analyzed flower image for the selected record.
 
 ---
 
 ## Settings Page
 
-The Settings page allows users to manage their account and devices.
+The Settings page allows users to view their account information and manage their devices.
 
 ### Account Information
 
@@ -162,8 +162,3 @@ Users can view their personal details:
 * View linked monitoring devices
 * Claim existing devices
 * Create new devices
-
----
-
-If you want, I can split this into **multiple wiki pages (Dashboard.md, Data.md, Settings.md, etc.)** to better match GitHub wiki navigation.
-h
