@@ -50,7 +50,6 @@ The navigation bar is accessible from all pages and provides quick access to cor
 
 * Toggle for recent alerts visibility.
 * Displays:
-
   * Selected monitor
   * Notification destination
   * Dehydration score
@@ -76,7 +75,6 @@ The Dashboard provides a quick overview of recent flower health data.
 ### Current Health Message
 
 * Shows:
-
   * An emoticon representing current dehydration status.
   * Current dehydration score (percentage).
 
@@ -119,7 +117,6 @@ Graph updates instantly when a preset is selected.
 ### Data List
 
 * Displays records with:
-
   * Date
   * Time
   * Dehydration percentage
@@ -134,7 +131,6 @@ Graph updates instantly when a preset is selected.
 ### Flower Health at Selected Time
 
 * Displays:
-
   * Emoticon for selected record
   * Dehydration percentage for selected record
 
