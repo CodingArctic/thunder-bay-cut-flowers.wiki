@@ -42,7 +42,7 @@ The navigation bar is accessible from all pages and provides quick access to cor
 
 ### Pages
 
-* **[Dashboard](url)** – Redirects to the Dashboard page
+* **[Dashboard](#dashboard-page)** – Redirects to the Dashboard page
 * **Data** – Redirects to the Data page
 * **Settings** – Redirects to the Settings page
 
