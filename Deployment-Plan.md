@@ -312,33 +312,7 @@ Initiate backout if any of the following occurs during deployment window:
 - Incident communication cadence during rollback: every 15 to 30 minutes.
 - Final release report: within 1 business day.
 
-## 12. Future Releases Plan (Shell)
-
-## 12.1 Release Cadence
-
-- Placeholder:
-
-## 12.2 Planned Enhancements
-
-- Placeholder:
-
-## 12.3 Data and Schema Evolution Strategy
-
-- Placeholder:
-
-## 12.4 Device Firmware Update Strategy
-
-- Placeholder:
-
-## 12.5 Test Strategy Expansion
-
-- Placeholder:
-
-## 12.6 Operational Maturity Milestones
-
-- Placeholder:
-
-## 13. Appendices
+## 12. Appendices
 
 ## Appendix A: Quick Pre-Go-Live Checklist
 
