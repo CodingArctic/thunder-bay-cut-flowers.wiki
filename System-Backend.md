@@ -80,6 +80,7 @@ Ingestion behavior notes:
 - File moved to disk first: [routes/record.js](https://github.com/CodingArctic/thunder-bay-cut-flowers/tree/main/routes/record.js#L89)
 - Immediate success response after save: [routes/record.js](https://github.com/CodingArctic/thunder-bay-cut-flowers/tree/main/routes/record.js#L95)
 - Async background analysis starts after response: [routes/record.js](https://github.com/CodingArctic/thunder-bay-cut-flowers/tree/main/routes/record.js#L98)
+- CV pipeline can be env-disabled with CV_ANALYSIS_ENABLED=false, which makes scoring Gemini-only (and falls back to prior/default score if Gemini fails): [scripts/analyze.py](https://github.com/CodingArctic/thunder-bay-cut-flowers/tree/main/scripts/analyze.py)
 - Alert email integration: [routes/record.js](https://github.com/CodingArctic/thunder-bay-cut-flowers/tree/main/routes/record.js#L161)
 
 ### Monitor Management

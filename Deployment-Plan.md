@@ -120,6 +120,7 @@ Configure and validate at minimum:
   - DB_NAME
   - DB_USER
   - DB_PASSWORD
+  - CV_ANALYSIS_ENABLED
   - CV_TIMEOUT_MS
   - CV_FALLBACK_SCORE
   - ALERT_EMAIL_ENABLED
@@ -133,6 +134,7 @@ Configure and validate at minimum:
 - CV scripts:
   - GEMINI_API_KEY
   - GEMINI_MODEL (optional)
+  - CV_ANALYSIS_ENABLED (optional, defaults to true; set false for Gemini-only scoring)
 - Device firmware secrets:
   - Wi-Fi SSID/password
   - device API key
